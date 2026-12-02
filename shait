@@ -1,0 +1,33 @@
+#!/bin/bash
+# shait - sha-it: Append the sha256 to the end of filename, effectively data-locking it
+
+SHA256SUM="/usr/bin/sha256sum";
+BASENAME="/usr/bin/basename";
+AWK="/usr/bin/awk";
+
+if [ "x$1" == "x" ]; then
+  echo "Provide a filename as a parameter";
+  exit;
+fi
+
+EXTENSION=`echo $1 | $AWK -F. '{print \$NF}'`
+if [ "$EXTENSION" == "$1" ]; then
+  FILENAME=`$BASENAME $1`
+  EXTENSION=""
+else
+  FILENAME=`$BASENAME -s .$EXTENSION $1`
+fi
+
+SHA256=`$SHA256SUM $1 | $AWK '{print \$1}'`
+if [[ "$1" == *"$SHA256"* ]]; then
+  echo "SHA256 is correct and present in filename"
+  exit;
+fi
+
+NEWFILENAME="${FILENAME}_${SHA256}.${EXTENSION}"
+if [ ! -e $NEWFILENAME ]; then
+  mv "${FILENAME}.${EXTENSION}" "$NEWFILENAME"
+  echo "${FILENAME}.${EXTENSION} -> $NEWFILENAME"
+else
+  echo "File exists: $NEWFILENAME"
+fi
