@@ -1,9 +1,9 @@
 #!/bin/bash
 # shait - sha-it: Append the sha256 to the end of filename, effectively data-locking it
 
-SHA256SUM="/usr/bin/sha256sum";
-BASENAME="/usr/bin/basename";
 AWK="/usr/bin/awk";
+BASENAME="/usr/bin/basename";
+SHA256SUM="/usr/bin/sha256sum";
 
 if [ "x$1" == "x" ]; then
   echo "Provide a filename as a parameter";
